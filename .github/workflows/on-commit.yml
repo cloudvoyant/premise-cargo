@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
           persist-credentials: false
-      - uses: cloudvoyant/premise@v0.11.3-rc.409
+      - uses: cloudvoyant/premise@v0
         id: plan
         with:
           command: plan
@@ -56,7 +56,7 @@ jobs:
         run: git submodule update --init --recursive
       - name: Run the root hook once
         if: steps.plan.outputs.mode == 'matrix' || steps.plan.outputs.mode == 'none'
-        uses: cloudvoyant/premise@v0.11.3-rc.409
+        uses: cloudvoyant/premise@v0
         with:
           command: flow
           flow: on-commit
@@ -78,7 +78,7 @@ jobs:
           submodules: ${{ needs.plan.outputs.submodules }}
           persist-credentials: false
       - name: Run complete flow
-        uses: cloudvoyant/premise@v0.11.3-rc.409
+        uses: cloudvoyant/premise@v0
         with:
           command: flow
           flow: on-commit
@@ -111,7 +111,7 @@ jobs:
           submodules: ${{ needs.plan.outputs.submodules }}
           persist-credentials: false
       - name: Run scoped complete flow
-        uses: cloudvoyant/premise@v0.11.3-rc.409
+        uses: cloudvoyant/premise@v0
         with:
           command: flow-matrix
           flow: on-commit
@@ -174,7 +174,7 @@ jobs:
             exit 1
           fi
       - name: Publish combined release
-        uses: cloudvoyant/premise@v0.11.3-rc.409
+        uses: cloudvoyant/premise@v0
         env:
           GH_TOKEN: ${{ github.token }}
         with:
@@ -207,7 +207,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Publish registry packages
-        uses: cloudvoyant/premise@v0.11.3-rc.409
+        uses: cloudvoyant/premise@v0
         env:
           GH_TOKEN: ${{ github.token }}
           CRATES_TOKEN: ${{ secrets.CRATES_TOKEN }}
@@ -238,7 +238,7 @@ jobs:
           ref: ${{ github.sha }}
           submodules: ${{ needs.plan.outputs.submodules }}
           persist-credentials: false
-      - uses: cloudvoyant/premise@v0.11.3-rc.409
+      - uses: cloudvoyant/premise@v0
         with:
           setup-only: true
           install-premise: pre-built
