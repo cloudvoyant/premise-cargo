@@ -39,7 +39,7 @@ jobs:
         with:
           ref: ${{ inputs.branch || github.sha }}
           persist-credentials: false
-      - uses: cloudvoyant/premise@v0
+      - uses: cloudvoyant/premise@v0.11.3-rc.409
         id: plan
         with:
           command: plan
@@ -59,7 +59,7 @@ jobs:
           ref: ${{ inputs.branch || github.sha }}
           submodules: ${{ needs.plan.outputs.submodules }}
           persist-credentials: false
-      - uses: cloudvoyant/premise@v0
+      - uses: cloudvoyant/premise@v0.11.3-rc.409
         with:
           setup-only: true
           install-premise: pre-built
